@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crunchyroll — Anime Without Limits</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --or:#F47521;--dor:#C85E15;--blk:#0A0A0A;--card:#181818;
+  --bdr:#272727;--txt:#EFEFEF;--mut:#7A7A7A;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--blk);color:var(--txt);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:15px 5%;background:rgba(8,8,8,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(244,117,33,0.15);}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-icon{width:34px;height:34px;flex-shrink:0;}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2.5px;color:var(--or);}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{color:var(--txt);text-decoration:none;font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--or);}
+.nav-btn{background:var(--or);color:#fff;border:none;cursor:pointer;padding:10px 22px;border-radius:4px;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:.2s;}
+.nav-btn:hover{background:var(--dor);transform:scale(1.04);}
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hbg span{width:23px;height:2px;background:var(--txt);border-radius:2px;display:block;}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;}
+.hero img.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.42) saturate(1.3);}
+.hero-g1{position:absolute;inset:0;z-index:1;background:linear-gradient(108deg,rgba(8,8,8,.98) 0%,rgba(8,8,8,.72) 50%,rgba(8,8,8,.08) 100%);}
+.hero-g2{position:absolute;bottom:0;left:0;right:0;z-index:2;height:260px;background:linear-gradient(to top,#0A0A0A 0%,transparent 100%);}
+.hero-body{position:relative;z-index:3;padding:120px 5% 80px;max-width:820px;animation:up 1s ease both;}
+.live-tag{display:inline-flex;align-items:center;gap:9px;background:rgba(244,117,33,.12);border:1px solid rgba(244,117,33,.48);color:var(--or);font-size:11px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;padding:7px 16px;border-radius:2px;margin-bottom:26px;}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--or);flex-shrink:0;animation:blink 1.6s infinite;}
+h1.hero-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(68px,11vw,124px);line-height:.86;letter-spacing:2px;color:#fff;margin-bottom:24px;}
+h1.hero-h span{color:var(--or);}
+.hero-p{font-size:18px;font-weight:300;line-height:1.8;color:rgba(240,240,240,.87);max-width:510px;margin-bottom:40px;}
+.btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-fill{display:inline-block;background:var(--or);color:#fff;padding:15px 38px;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border-radius:5px;text-decoration:none;border:none;cursor:pointer;transition:.2s;}
+.btn-fill:hover{background:var(--dor);transform:translateY(-2px);}
+.btn-gh{display:inline-block;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3);padding:14px 38px;font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border-radius:5px;text-decoration:none;transition:.2s;}
+.btn-gh:hover{border-color:var(--or);color:var(--or);}
+.stats{display:flex;gap:46px;margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap;}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:46px;color:var(--or);line-height:1;}
+.sl{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-top:3px;}
+
+/* TICKER */
+.ticker{background:var(--or);padding:11px 0;overflow:hidden;white-space:nowrap;}
+.ticker-t{display:inline-block;animation:tick 30s linear infinite;}
+.ti{display:inline-block;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.93);padding:0 26px;}
+
+/* SECTIONS */
+section{padding:90px 5%;}
+.lbl{font-size:11px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:var(--or);margin-bottom:10px;}
+.st{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,5.5vw,64px);letter-spacing:2px;line-height:1;color:#fff;margin-bottom:14px;}
+.st span{color:var(--or);}
+.div{width:52px;height:3px;background:var(--or);border-radius:2px;margin:14px 0 20px;}
+.sb2{font-size:16px;color:var(--mut);max-width:520px;line-height:1.75;margin-bottom:50px;}
+
+/* ANIME GRID */
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:18px;}
+.ac{border-radius:8px;overflow:hidden;position:relative;cursor:pointer;aspect-ratio:2/3;transition:transform .32s cubic-bezier(.25,.46,.45,.94),box-shadow .32s;background:#111;}
+.ac:hover{transform:translateY(-10px) scale(1.026);box-shadow:0 28px 64px rgba(244,117,33,.26);}
+.ac img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .38s,filter .32s;}
+.ac:hover img{transform:scale(1.07);filter:brightness(.58);}
+.ac-info{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.97) 0%,rgba(8,8,8,.25) 52%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;}
+.ac-title{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:4px;}
+.ac-meta{font-size:11px;color:var(--or);text-transform:uppercase;letter-spacing:1px;font-weight:700;}
+.ac-badge{position:absolute;top:10px;left:10px;background:var(--or);color:#fff;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:2px;}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);width:56px;height:56px;background:rgba(244,117,33,.92);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .25s;}
+.ac:hover .play{transform:translate(-50%,-50%) scale(1);}
+.play svg{width:22px;height:22px;fill:#fff;margin-left:4px;}
+
+/* DEVICES */
+.dw{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.dcl{list-style:none;margin-bottom:36px;}
+.dcl li{display:flex;align-items:center;gap:13px;padding:10px 0;border-bottom:1px solid var(--bdr);font-size:15px;color:rgba(240,240,240,.85);}
+.ck{width:22px;height:22px;border-radius:50%;background:rgba(244,117,33,.1);border:1.5px solid var(--or);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;color:var(--or);font-weight:700;}
+.dib{position:relative;}
+.dib img{width:100%;border-radius:14px;display:block;box-shadow:0 32px 80px rgba(0,0,0,.85);}
+.now{position:absolute;bottom:-14px;left:14px;right:14px;background:rgba(10,10,10,.93);backdrop-filter:blur(12px);border:1px solid rgba(244,117,33,.3);border-radius:10px;padding:13px 16px;display:flex;align-items:center;gap:13px;}
+.now-ico{width:42px;height:42px;border-radius:8px;background:var(--or);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.now-t{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:#fff;display:block;}
+.now-s{font-size:12px;color:var(--mut);}
+
+/* FEATURES */
+.fg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;}
+.fc{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:28px 24px;transition:border-color .3s,transform .3s;}
+.fc:hover{border-color:var(--or);transform:translateY(-5px);}
+.fi2{width:52px;height:52px;border-radius:10px;background:rgba(244,117,33,.1);display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-size:28px;}
+.ft{font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:700;color:#fff;margin-bottom:9px;}
+.fd{font-size:14px;color:var(--mut);line-height:1.7;}
+
+/* PLANS */
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:22px;align-items:start;}
+.pc{background:var(--card);border:1.5px solid var(--bdr);border-radius:12px;padding:36px 26px;position:relative;transition:transform .3s,border-color .3s;}
+.pc:hover{transform:translateY(-6px);border-color:rgba(244,117,33,.4);}
+.pc.hot{border-color:var(--or);background:linear-gradient(145deg,#1f1208 0%,#181818 100%);}
+.htag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--or);color:#fff;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 16px;border-radius:20px;white-space:nowrap;}
+.pn{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:2px;color:#fff;margin-bottom:4px;}
+.pp{font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--or);line-height:1;}
+.pp sub{font-size:22px;vertical-align:super;margin-right:2px;}
+.pper{font-size:12px;color:var(--mut);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:22px;}
+.pl{list-style:none;margin-bottom:28px;}
+.pl li{font-size:14px;color:rgba(240,240,240,.82);padding:8px 0;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:10px;}
+.pl li::before{content:'✓';color:var(--or);font-weight:700;flex-shrink:0;}
+.pb{display:block;width:100%;text-align:center;padding:14px;border-radius:6px;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border:none;text-decoration:none;transition:.2s;}
+.pbf{background:var(--or);color:#fff;}.pbf:hover{background:var(--dor);}
+.pbg{background:transparent;color:#fff;border:1.5px solid var(--bdr);}.pbg:hover{border-color:var(--or);color:var(--or);}
+
+/* TESTI */
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;}
+.tc{background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:26px;transition:border-color .3s;}
+.tc:hover{border-color:rgba(244,117,33,.4);}
+.ts{color:var(--or);font-size:17px;letter-spacing:3px;margin-bottom:14px;}
+.tq{font-size:15px;line-height:1.75;color:rgba(240,240,240,.82);margin-bottom:18px;font-style:italic;}
+.tp{display:flex;align-items:center;gap:12px;}
+.ta{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--or);flex-shrink:0;}
+.tn{font-weight:700;font-size:14px;color:#fff;}
+.tr{font-size:12px;color:var(--mut);}
+
+/* FORM */
+.form-s{background:linear-gradient(135deg,#0f0f0f 0%,#1a1a1a 100%);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);}
+.fw{max-width:700px;margin:0 auto;text-align:center;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;text-align:left;}
+.fg3{display:flex;flex-direction:column;gap:6px;}
+.fg3 label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mut);}
+.fg3 input,.fg3 select{background:rgba(255,255,255,.05);border:1px solid var(--bdr);border-radius:6px;padding:13px 16px;color:#fff;font-family:'Nunito',sans-serif;font-size:15px;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+.fg3 input::placeholder{color:rgba(120,120,120,.6);}
+.fg3 input:focus,.fg3 select:focus{border-color:var(--or);background:rgba(244,117,33,.05);}
+.fg3 select option{background:#1a1a1a;color:#fff;}
+.fsub{width:100%;background:var(--or);color:#fff;border:none;cursor:pointer;padding:16px;font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:6px;margin-top:8px;transition:.2s;}
+.fsub:hover{background:var(--dor);transform:translateY(-2px);}
+.fn2{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.6;}
+.fok{display:none;padding:40px 30px;background:rgba(244,117,33,.07);border:1px solid rgba(244,117,33,.35);border-radius:12px;}
+.fok h3{font-family:'Bebas Neue',sans-serif;font-size:46px;color:var(--or);letter-spacing:2px;margin-bottom:12px;}
+.fok p{font-size:16px;color:var(--mut);}
+
+/* BOTTOM BANNER */
+.bb{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.bb img.bb-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.22) saturate(.8);}
+.bbt{position:absolute;top:0;left:0;right:0;z-index:1;height:180px;background:linear-gradient(to bottom,#0A0A0A 0%,transparent 100%);}
+.bbb{position:absolute;bottom:0;left:0;right:0;z-index:1;height:180px;background:linear-gradient(to top,#0A0A0A 0%,transparent 100%);}
+.bbc{position:relative;z-index:2;padding:70px 5%;}
+.bbc h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,9vw,102px);letter-spacing:3px;line-height:.93;color:#fff;margin-bottom:22px;}
+.bbc h2 span{color:var(--or);}
+.bbc p{font-size:18px;color:rgba(240,240,240,.8);margin-bottom:38px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7;}
+
+/* FOOTER */
+footer{background:#070707;border-top:1px solid var(--bdr);padding:64px 5% 30px;}
+.fgr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:54px;}
+.flogo{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.flogo span{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;color:var(--or);}
+.fbr p{font-size:14px;color:var(--mut);line-height:1.75;margin-bottom:22px;max-width:280px;}
+.soc{display:flex;gap:10px;}
+.soc a{width:38px;height:38px;background:var(--card);border:1px solid var(--bdr);border-radius:6px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;transition:.2s;}
+.soc a:hover{border-color:var(--or);background:rgba(244,117,33,.1);}
+.fcol h4{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-bottom:18px;}
+.fcol ul{list-style:none;}
+.fcol ul li{margin-bottom:10px;}
+.fcol ul li a{font-size:14px;color:var(--mut);text-decoration:none;transition:color .2s;}
+.fcol ul li a:hover{color:var(--or);}
+.fbot{border-top:1px solid var(--bdr);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.fbot p{font-size:13px;color:var(--mut);}
+.fbl{display:flex;gap:20px;}
+.fbl a{font-size:13px;color:var(--mut);text-decoration:none;transition:color .2s;}
+.fbl a:hover{color:var(--or);}
+
+/* ANIM */
+@keyframes up{from{opacity:0;transform:translateY(36px);}to{opacity:1;transform:none;}}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.8);}}
+@keyframes tick{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.fi{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+.fi.in{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:960px){.nav-links,.nav-btn{display:none;}.hbg{display:flex;}.dw{grid-template-columns:1fr;}.dib{max-width:500px;margin:48px auto 0;}.fgr{grid-template-columns:1fr 1fr;}.fgrid{grid-template-columns:1fr;}}
+@media(max-width:600px){section{padding:60px 5%;}.stats{gap:18px;}.fgr{grid-template-columns:1fr;}.fbot{flex-direction:column;align-items:flex-start;}.ag{grid-template-columns:repeat(2,1fr);}.pg{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="logo" href="#">
+    <svg class="logo-icon" viewBox="0 0 34 34" fill="none">
+      <circle cx="17" cy="17" r="16" stroke="#F47521" stroke-width="2"/>
+      <circle cx="17" cy="17" r="10" fill="#F47521"/>
+      <circle cx="17" cy="17" r="5" fill="#0A0A0A"/>
+    </svg>
+    <span class="logo-text">CRUNCHYROLL</span>
+  </a>
+  <div class="nav-links">
+    <a href="#anime">Browse</a>
+    <a href="#features">Features</a>
+    <a href="#plans">Plans</a>
+    <a href="#signup">Join Free</a>
+  </div>
+  <button class="nav-btn" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Try Free</button>
+  <div class="hbg" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ═══ HERO — FIRST IMAGE: Dark dramatic anime-style cityscape ═══ -->
+<section class="hero" id="home">
+  <!-- Guaranteed working: Unsplash dark moody cinematic photo -->
+  <img class="hero-img"
+    src="ChatGPT Image Apr 7, 2026, 04_16_12 AM.png"
+    alt="Hero background">
+  <div class="hero-g1"></div>
+  <div class="hero-g2"></div>
+  <div class="hero-body">
+    <div class="live-tag"><span class="dot"></span>Live Now — New Episodes Every Day</div>
+    <h1 class="hero-h">ANIME<br><span>WITHOUT</span><br>LIMITS</h1>
+    <p class="hero-p">Stream thousands of anime series and movies in HD &amp; 4K. Same-day simulcasts, beloved classics — your anime world starts here.</p>
+    <div class="btns">
+      <a href="#signup" class="btn-fill">🎌 Start Free Trial</a>
+      <a href="#anime" class="btn-gh">Browse Catalog</a>
+    </div>
+    <div class="stats">
+      <div><div class="sn">1200+</div><div class="sl">Anime Titles</div></div>
+      <div><div class="sn">45M+</div><div class="sl">Subscribers</div></div>
+      <div><div class="sn">200+</div><div class="sl">Countries</div></div>
+      <div><div class="sn">4K</div><div class="sl">Ultra HD</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-t">
+    <span class="ti">Attack on Titan ◆ </span><span class="ti">One Piece ◆ </span><span class="ti">Demon Slayer ◆ </span><span class="ti">Jujutsu Kaisen ◆ </span><span class="ti">Naruto Shippuden ◆ </span><span class="ti">Dragon Ball Super ◆ </span><span class="ti">My Hero Academia ◆ </span><span class="ti">Bleach TYBW ◆ </span><span class="ti">Hunter x Hunter ◆ </span><span class="ti">Chainsaw Man ◆ </span><span class="ti">Attack on Titan ◆ </span><span class="ti">One Piece ◆ </span><span class="ti">Demon Slayer ◆ </span><span class="ti">Jujutsu Kaisen ◆ </span><span class="ti">Naruto Shippuden ◆ </span><span class="ti">Dragon Ball Super ◆ </span><span class="ti">My Hero Academia ◆ </span><span class="ti">Bleach TYBW ◆ </span><span class="ti">Hunter x Hunter ◆ </span><span class="ti">Chainsaw Man ◆ </span>
+  </div>
+</div>
+
+<!-- ═══ ANIME CATALOG — Styled cards with thematic Unsplash images ═══ -->
+<section id="anime">
+  <div class="lbl fi">Popular Right Now</div>
+  <h2 class="st fi">TRENDING <span>ANIME</span></h2>
+  <div class="div fi"></div>
+  <p class="sb2 fi">The hottest series streaming now — handpicked for every type of fan.</p>
+  <div class="ag">
+
+    <!-- Card 1: Attack on Titan — armored warrior, portrait -->
+    <div class="ac fi">
+      <img src="download (26).jpg" alt="Attack on Titan">
+      <div class="ac-info"><div class="ac-title">Attack on Titan</div><div class="ac-meta">Action · 87 Eps</div></div>
+      <div class="ac-badge">NEW EP</div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </div>
+
+    <!-- Card 2: Demon Slayer — fire flames portrait -->
+    <div class="ac fi">
+      <img src="Demon slayer.jpg" alt="Demon Slayer">
+      <div class="ac-info"><div class="ac-title">Demon Slayer</div><div class="ac-meta">Action · 44 Eps</div></div>
+      <div class="ac-badge">TRENDING</div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </div>
+
+    <!-- Card 3: Jujutsu Kaisen — dark smoky purple portrait -->
+    <div class="ac fi">
+      <img src="JUJUTSU KAISEN.jpg" alt="Jujutsu Kaisen">
+      <div class="ac-info"><div class="ac-title">Jujutsu Kaisen</div><div class="ac-meta">Dark Fantasy · 48 Eps</div></div>
+      <div class="ac-badge">S2 OUT</div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </div>
+
+    <!-- Card 4: One Piece — vast ocean portrait -->
+    <div class="ac fi">
+      <img src="WALLPAPER 17.jpg" alt="One Piece">
+      <div class="ac-info"><div class="ac-title">One Piece</div><div class="ac-meta">Adventure · 1000+ Eps</div></div>
+      <div class="ac-badge">CLASSIC</div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </div>
+
+    <!-- Card 5: My Hero Academia — electric lightning portrait -->
+    <div class="ac fi">
+      <img src="Boku no Hero Academia, season 1.jpg" alt="My Hero Academia">
+      <div class="ac-info"><div class="ac-title">My Hero Academia</div><div class="ac-meta">Superhero · 113 Eps</div></div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </div>
+
+    <!-- Card 6: Naruto — misty forest ninja portrait -->
+    <div class="ac fi">
+      <img src="Naruto Shippuden.jpg" alt="Naruto">
+      <div class="ac-info"><div class="ac-title">Naruto Shippuden</div><div class="ac-meta">Action · 500 Eps</div></div>
+      <div class="ac-badge">CLASSIC</div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </div>
+
+    <!-- Card 7: Dragon Ball Super — galaxy/cosmos portrait -->
+    <div class="ac fi">
+      <img src="Dragon Ball Fan Collage 🔥 Ultimate Anime Wall Art Aesthetic.jpg" alt="Dragon Ball Super">
+      <div class="ac-info"><div class="ac-title">Dragon Ball Super</div><div class="ac-meta">Action · 131 Eps</div></div>
+      <div class="ac-badge">HOT</div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </div>
+
+    <!-- Card 8: Chainsaw Man — dark gritty urban night portrait -->
+    <div class="ac fi">
+      <img src="Chainsawman.jpg" alt="Chainsaw Man">
+      <div class="ac-info"><div class="ac-title">Chainsaw Man</div><div class="ac-meta">Horror · 12 Eps</div></div>
+      <div class="ac-badge">4K</div>
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ DEVICES — laptop/screen streaming image ═══ -->
+<section style="background:#0D0D0D;" id="features">
+  <div class="dw">
+    <div>
+      <div class="lbl fi">Watch Anywhere</div>
+      <h2 class="st fi">YOUR ANIME,<br><span>ANY SCREEN</span></h2>
+      <div class="div fi"></div>
+      <p class="sb2 fi" style="margin-bottom:28px;">One subscription, every device. Pick up right where you left off — seamlessly.</p>
+      <ul class="dcl fi">
+        <li><span class="ck">✓</span>Smart TV, Phone, Tablet &amp; PC</li>
+        <li><span class="ck">✓</span>4K Ultra HD + Dolby Atmos Audio</li>
+        <li><span class="ck">✓</span>Offline download for travel</li>
+        <li><span class="ck">✓</span>Up to 4 simultaneous screens</li>
+        <li><span class="ck">✓</span>Japanese audio + 10+ subtitle languages</li>
+      </ul>
+      <a href="#signup" class="btn-fill fi">Start Watching Free</a>
+    </div>
+    <div class="dib fi">
+      <!-- Laptop/screen watching experience — perfectly relevant -->
+      <img src="download (27).jpg"
+           alt="Streaming on laptop">
+      <div class="now">
+        <div class="now-ico">▶</div>
+        <div>
+          <span class="now-t">Now Playing — Demon Slayer S3 EP12</span>
+          <span class="now-s">4K · English Subtitles · 24 min remaining</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section style="background:#0A0A0A;padding-top:50px;">
+  <div class="lbl fi">Why Crunchyroll</div>
+  <h2 class="st fi">THE ULTIMATE <span>ANIME EXPERIENCE</span></h2>
+  <div class="div fi"></div>
+  <p class="sb2 fi">Everything built for true anime fans — nothing less, nothing more.</p>
+  <div class="fg2">
+    <div class="fc fi"><div class="fi2">⚡</div><div class="ft">Simulcast Streaming</div><div class="fd">New episodes the same day they air in Japan. Never fall behind the global conversation again.</div></div>
+    <div class="fc fi"><div class="fi2">🎬</div><div class="ft">4K Ultra HD</div><div class="fd">Crystal-clear 4K with Dolby Atmos audio on select titles. Anime like you've never experienced before.</div></div>
+    <div class="fc fi"><div class="fi2">📥</div><div class="ft">Offline Download</div><div class="fd">Download episodes and watch anywhere — flights, commutes, or anywhere offline.</div></div>
+    <div class="fc fi"><div class="fi2">🌐</div><div class="ft">Dubs &amp; Subs</div><div class="fd">Huge library in 10+ languages. Dubbed or subtitled — always your choice.</div></div>
+    <div class="fc fi"><div class="fi2">👥</div><div class="ft">Fan Community</div><div class="fd">Join 45M passionate fans. Discuss, review, and connect over your shared love of anime.</div></div>
+    <div class="fc fi"><div class="fi2">🚫</div><div class="ft">Ad-Free Viewing</div><div class="fd">Zero interruptions on Fan and Mega Fan plans. Pure, uninterrupted binge sessions.</div></div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans" style="background:#0D0D0D;">
+  <div class="lbl fi">Pricing</div>
+  <h2 class="st fi">CHOOSE YOUR <span>PLAN</span></h2>
+  <div class="div fi"></div>
+  <p class="sb2 fi">Start free. Upgrade anytime. Cancel whenever you want.</p>
+  <div class="pg">
+    <div class="pc fi">
+      <div class="pn">Free</div><div class="pp"><sub>$</sub>0</div><div class="pper">/ forever</div>
+      <ul class="pl"><li>Free catalog access</li><li>Ad-supported</li><li>SD quality (480p)</li><li>1-week delay on new eps</li><li>1 screen at a time</li></ul>
+      <a href="#signup" class="pb pbg">Get Started</a>
+    </div>
+    <div class="pc hot fi">
+      <div class="htag">Most Popular</div>
+      <div class="pn">Fan</div><div class="pp"><sub>$</sub>7.99</div><div class="pper">/ month</div>
+      <ul class="pl"><li>Full HD 1080p streaming</li><li>Ad-free experience</li><li>Simulcast — same day as Japan</li><li>2 simultaneous screens</li><li>Offline downloads</li><li>Dubs &amp; Subs access</li></ul>
+      <a href="#signup" class="pb pbf">Start Free Trial</a>
+    </div>
+    <div class="pc fi">
+      <div class="pn">Mega Fan</div><div class="pp"><sub>$</sub>14.99</div><div class="pper">/ month</div>
+      <ul class="pl"><li>4K Ultra HD streaming</li><li>Ad-free experience</li><li>Simulcast — same day as Japan</li><li>4 simultaneous screens</li><li>Unlimited offline downloads</li><li>Early access to new content</li><li>Exclusive store discounts</li></ul>
+      <a href="#signup" class="pb pbg">Choose Mega Fan</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="lbl fi">Fan Reviews</div>
+  <h2 class="st fi">LOVED BY <span>MILLIONS</span></h2>
+  <div class="div fi"></div>
+  <div class="tg">
+    <div class="tc fi">
+      <div class="ts">★★★★★</div>
+      <p class="tq">"Crunchyroll changed how I watch anime. Same-day episodes as Japan — I'll never go back to pirating or waiting."</p>
+      <div class="tp">
+        <img class="ta" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=88&h=88&q=85&auto=format&fit=crop&crop=face" alt="Arjun">
+        <div><div class="tn">Arjun Kumar</div><div class="tr">Anime Fan · Mumbai, India</div></div>
+      </div>
+    </div>
+    <div class="tc fi">
+      <div class="ts">★★★★★</div>
+      <p class="tq">"Catalog is insane. From Attack on Titan to classics I grew up with. The 4K quality on my TV is breathtaking."</p>
+      <div class="tp">
+        <img class="ta" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=88&h=88&q=85&auto=format&fit=crop&crop=face" alt="Sofia">
+        <div><div class="tn">Sofia Reyes</div><div class="tr">Cosplayer · Mexico City</div></div>
+      </div>
+    </div>
+    <div class="tc fi">
+      <div class="ts">★★★★☆</div>
+      <p class="tq">"Best anime app. Offline downloads save me on long flights. Fan discussions after each episode are brilliant."</p>
+      <div class="tp">
+        <img class="ta" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=88&h=88&q=85&auto=format&fit=crop&crop=face" alt="James">
+        <div><div class="tn">James Tanaka</div><div class="tr">Student · Tokyo, Japan</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD FORM -->
+<section class="form-s" id="signup">
+  <div class="fw">
+    <div class="lbl fi" style="text-align:center">Get Started Today</div>
+    <h2 class="st fi" style="text-align:center">START YOUR <span>FREE TRIAL</span></h2>
+    <div class="div fi" style="margin:16px auto 20px;"></div>
+    <p class="sb2 fi" style="text-align:center;margin:0 auto 40px;">No credit card needed · 14-day free trial · Cancel anytime</p>
+    <div id="formBox">
+      <div class="fgrid">
+        <div class="fg3 fi"><label>Full Name</label><input id="f1" type="text" placeholder="Naruto Uzumaki" autocomplete="name"></div>
+        <div class="fg3 fi"><label>Email Address</label><input id="f2" type="email" placeholder="you@email.com" autocomplete="email"></div>
+        <div class="fg3 fi"><label>Phone Number</label><input id="f3" type="tel" placeholder="+91 98765 43210" autocomplete="tel"></div>
+        <div class="fg3 fi">
+          <label>Favourite Genre</label>
+          <select id="f4">
+            <option value="">Select a genre...</option>
+            <option>Action / Shonen</option>
+            <option>Romance / Slice of Life</option>
+            <option>Horror / Thriller</option>
+            <option>Fantasy / Isekai</option>
+            <option>Sci-Fi / Mecha</option>
+            <option>Sports</option>
+            <option>Comedy / Parody</option>
+          </select>
+        </div>
+      </div>
+      <button class="fsub fi" onclick="doSubmit()">🎌 Start Free Trial — No Credit Card Needed</button>
+      <p class="fn2 fi">By signing up you agree to our Terms of Service &amp; Privacy Policy. Cancel anytime.</p>
+    </div>
+    <div class="fok" id="formOk">
+      <h3>WELCOME TO CRUNCHYROLL!</h3>
+      <p>Check your inbox — your anime journey begins now 🎉</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOTTOM BANNER — LAST IMAGE: Epic dramatic night sky/cityscape ═══ -->
+<div class="bb">
+  <img class="bb-img"
+    src="lower banner.png"
+    alt="Bottom banner">
+  <div class="bbt"></div>
+  <div class="bbb"></div>
+  <div class="bbc">
+    <h2>YOUR NEXT<br>FAVOURITE <span>ANIME</span><br>IS WAITING</h2>
+    <p>Join 45 million fans worldwide streaming the world's largest anime library — anytime, anywhere, any device.</p>
+    <a href="#signup" class="btn-fill" style="font-size:17px;padding:16px 48px;">Watch Now — Free Trial</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fgr">
+    <div class="fbr">
+      <div class="flogo">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+          <circle cx="13" cy="13" r="12" stroke="#F47521" stroke-width="1.5"/>
+          <circle cx="13" cy="13" r="7.5" fill="#F47521"/>
+          <circle cx="13" cy="13" r="3.5" fill="#070707"/>
+        </svg>
+        <span>CRUNCHYROLL</span>
+      </div>
+      <p>The world's largest anime streaming service — HD &amp; 4K simulcasts, classics, and exclusive content, anytime anywhere.</p>
+      <div class="soc">
+        <a href="#" title="X">𝕏</a>
+        <a href="#" title="Instagram">📸</a>
+        <a href="#" title="YouTube">▶</a>
+        <a href="#" title="Discord">💬</a>
+        <a href="#" title="TikTok">🎵</a>
+      </div>
+    </div>
+    <div class="fcol"><h4>Browse</h4><ul><li><a href="#">Simulcasts</a></li><li><a href="#">Trending Now</a></li><li><a href="#">New Releases</a></li><li><a href="#">All Classics</a></li><li><a href="#">Genres</a></li><li><a href="#">Movies</a></li></ul></div>
+    <div class="fcol"><h4>Account</h4><ul><li><a href="#">Sign Up Free</a></li><li><a href="#">Login</a></li><li><a href="#">Manage Plan</a></li><li><a href="#">My Watchlist</a></li><li><a href="#">Watch History</a></li><li><a href="#">Gift Cards</a></li></ul></div>
+    <div class="fcol"><h4>Help</h4><ul><li><a href="#">Help Center</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Devices</a></li><li><a href="#">Press &amp; Media</a></li><li><a href="#">Careers</a></li><li><a href="#">Accessibility</a></li></ul></div>
+  </div>
+  <div class="fbot">
+    <p>© 2026 Crunchyroll, LLC. All rights reserved. Made with ❤️ for anime fans worldwide.</p>
+    <div class="fbl"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Cookie Settings</a><a href="#">Ad Choices</a></div>
+  </div>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), i * 50);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+  // Form
+  function doSubmit() {
+    const n = document.getElementById('f1').value.trim();
+    const e = document.getElementById('f2').value.trim();
+    const p = document.getElementById('f3').value.trim();
+    if (!n || !e || !p) { alert('Please fill in your Name, Email, and Phone to continue.'); return; }
+    if (!/\S+@\S+\.\S+/.test(e)) { alert('Please enter a valid email address.'); return; }
+    document.getElementById('formBox').style.display = 'none';
+    document.getElementById('formOk').style.display = 'block';
+  }
+
+  // Mobile nav
+  function toggleNav() {
+    const L = document.querySelector('.nav-links');
+    const open = L.style.display === 'flex';
+    if (open) { L.removeAttribute('style'); }
+    else { Object.assign(L.style, { display:'flex', flexDirection:'column', position:'absolute', top:'64px', left:'0', right:'0', zIndex:'998', background:'rgba(8,8,8,.99)', padding:'20px 5%', gap:'18px', borderBottom:'1px solid rgba(244,117,33,.2)' }); }
+  }
+</script>
+</body>
+</html>
